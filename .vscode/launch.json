@@ -1,0 +1,30 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Console app",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build-console",
+      "program": "${workspaceFolder}/Payroll.ConsoleApp/bin/Debug/net10.0/Payroll.ConsoleApp.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}/Payroll.ConsoleApp",
+      "console": "integratedTerminal",
+      "stopAtEntry": false
+    },
+    {
+      "name": "API (https)",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build-api",
+      "program": "${workspaceFolder}/Payroll.Api/bin/Debug/net10.0/Payroll.Api.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}/Payroll.Api",
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "ASPNETCORE_URLS": "https://localhost:7003;http://localhost:5229"
+      },
+      "stopAtEntry": false
+    }
+  ]
+}
