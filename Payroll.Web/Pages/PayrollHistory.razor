@@ -35,6 +35,7 @@ else
     </div>
 
     <p class="text-muted">Showing @VisibleRecords.Count() of @records.Count payslips.</p>
+    <p class="fw-bold">Total Net Pay: R @VisibleRecords.Sum(r => r.NetPay).ToString("N2")</p>
 
     <div class="table-responsive">
         <table class="table table-striped">
