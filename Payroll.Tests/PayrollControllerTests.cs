@@ -122,4 +122,39 @@ public class PayrollControllerTests
         Assert.IsType<BadRequestObjectResult>(result.Result);
         Assert.Empty(_payrollRepo.GetAllPayrollRecords());
     }
+
+
+
+    [Fact]
+    public void GetRecords_WithEmployeeId_ReturnsOnlyThatEmployeesRecords()
+    {
+        // Arrange
+        _payrollRepo.SavePayrollRecord(new PayrollRecord { EmployeeId = 1, PayMonth = 1, PayYear = 2026 });
+        _payrollRepo.SavePayrollRecord(new PayrollRecord { EmployeeId = 2, PayMonth = 1, PayYear = 2026 });
+
+        // Act
+        var result = _controller.GetRecords(1);
+
+        // Assert
+        var ok = Assert.IsType<OkObjectResult>(result.Result);
+        var records = Assert.IsAssignableFrom<List<PayrollRecord>>(ok.Value);
+        Assert.Single(records);
+        Assert.All(records, r => Assert.Equal(1, r.EmployeeId));
+    }
+
+    [Fact]
+    public void GetRecords_WithoutEmployeeId_ReturnsAllRecords()
+    {
+        // Arrange
+        _payrollRepo.SavePayrollRecord(new PayrollRecord { EmployeeId = 1, PayMonth = 1, PayYear = 2026 });
+        _payrollRepo.SavePayrollRecord(new PayrollRecord { EmployeeId = 2, PayMonth = 1, PayYear = 2026 });
+
+        // Act
+        var result = _controller.GetRecords();
+
+        // Assert
+        var ok = Assert.IsType<OkObjectResult>(result.Result);
+        var records = Assert.IsAssignableFrom<List<PayrollRecord>>(ok.Value);
+        Assert.Equal(2, records.Count);
+    }
 }

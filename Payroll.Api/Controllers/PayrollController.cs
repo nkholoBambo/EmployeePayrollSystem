@@ -39,9 +39,14 @@ public class PayrollController : ControllerBase
     }
 
     [HttpGet("records")]
-    public ActionResult<List<PayrollRecord>> GetRecords()
+    public ActionResult<List<PayrollRecord>> GetRecords(int? employeeId = null)
     {
-        return Ok(_payroll.GetAllPayrollRecords());
+        var records = _payroll.GetAllPayrollRecords();
+        if (employeeId.HasValue)
+        {
+            records = records.Where(r => r.EmployeeId == employeeId.Value).ToList();
+        }
+        return Ok(records);
     }
 
     [HttpPost]
